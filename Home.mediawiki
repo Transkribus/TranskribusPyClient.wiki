@@ -141,7 +141,7 @@ Analyze the layout of a page. Currently, this is a pre-requisite before doing HT
 ==== list the HTR HMM Models ====
 List the HTR HMM models: 
 
-
+    $ '''do_listHtrHmm.py'''
                           modelName|modelId|isUsableInTranskribus|nrOfTokens|nrOfDictTokens|nrOfLines
     -------------------------------|-------|---------------------|----------|--------------|---------
                       Alcaraz_UPVLC|    276|                    0|         0|             0|        0
