@@ -4,11 +4,11 @@ https://transkribus.eu/wiki/index.php/REST_Interface
 https://transkribus.eu/TrpServer/Swadl/wadl.html
 
 == Code ==
-See in git DLA/src/read/TranskribusPyClient . The module [https://github.com/Transkribus/TranskribusPyClient/blob/master/src/TranskribusPyClient/client.py client.py] offers a subset of the server API.
+See in git src/read/TranskribusPyClient . The module [https://github.com/Transkribus/TranskribusPyClient/blob/master/src/TranskribusPyClient/client.py client.py] offers a subset of the server API.
 
 In sub-package test, there are some example of use.
 
-[https://github.com/Transkribus/TranskribusPyClient/tree/master/src/TranskribusCommands DLA/src/read/TranskribusCommands] contains command line  routines.
+[https://github.com/Transkribus/TranskribusPyClient/tree/master/src/TranskribusCommands src/read/TranskribusCommands] contains command line  routines.
 
 === Note on the proxy settings ===
 The Proxy can be indicated as usual in environment variables. (HTTPS_PROXY)
