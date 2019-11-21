@@ -149,7 +149,7 @@ It can also update the status of the selected transcripts '''--set_status <statu
 ===== Usage =====
 
 <pre>
-Usage: TranskribusCOmmands\do_Transcript.py <colId> <docId> [<page-ranges>]
+Usage: TranskribusCommands\do_Transcript.py <colId> <docId> [<page-ranges>]
     [--last]
     [--within <date>/<date>]+ [--at <date>]+ [--after <date>] [--before <date>] [--utc]
     [--user <username>]+
@@ -194,7 +194,7 @@ Options:
   --persist             Try using an existing persistent session, or log-in
                         and persists the session.
   --https_proxy=HTTPS_PROXY
-                        proxy, e.g. http://cornillon:8000
+                        proxy, e.g. http://XXX:8000
   --last                filter (i.e. keep) only last transcript of each page
                         before any filtering occurs.
   --after=AFTER         filter (i.e. keep) transcripts created on or after
@@ -223,6 +223,7 @@ Options:
   --set_status=SET_STATUS
                         Set the filtered transcripts' status.
 </pre>
+
 ==== Transkribus_downloader ====
 Utility to download a full collection from Transkribus and store it in a conventional DU folder structure. PageXml XMLs (one XML file per page), and optionally the images, are downloaded. A multi-page XML is created per document.
 
