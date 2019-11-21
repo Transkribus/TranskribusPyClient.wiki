@@ -386,24 +386,6 @@ Usage: do_tableTemplate.py <colId> <docid/pagerange>
   - Done
 === Recognition ===
 
-==== list the HTR HMM Models ====
-List the HTR HMM models: 
-
-    $ '''do_listHtrHmm.py'''
-
-
-    
-    - Done
-
-==== apply an HTR HMM Model ====
-Apply an HTR HMM models onto the pages of a document:  do_htrHmm.py
-
-  usage : '''do_htrHmm.py <model-name> <colId> <docId> [<pages>]'''
-
-  do_htr.py Wydemann 3829 8620 1
-  - Done
-  35313
-
 ==== list the HTR RNN Models and Dictionaries ====
 
 List the names of the RNN HTR models and the names of the dictionaries. '''do_listHtrRnn.py'''
