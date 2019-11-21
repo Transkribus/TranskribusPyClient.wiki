@@ -22,8 +22,7 @@ Or consider having a ''Transkribus_credential.py'' file, where your login passwo
  password = "my-password-is-here"
 
 Contact person: JL Meunier
-
-== Command Line Utilities ==
+= Command Line Utilities ==
 
 === Persistent login ===
 
@@ -64,7 +63,6 @@ NOTE 2: Access rights in source collection is required.
 Command to create one collection. 
 
   Usage: '''./TranskribusCommands/do_createCollec.py''' [--persist] <collection_name>
-
 ==== Delete a Collection ====
 Command to delete one collection. 
 
@@ -106,7 +104,6 @@ For example:
   --after  2017-01-01T00:00:00Z --before 2017:12:31T23:59:59Z
   --within 2017-01-01T00:00:00Z/2017:12:31T23:59:59Z
   --at     2017-01-01T00:00:00Z
-
 ===== Filtering or Checking based on Status =====
 Filter transcripts to keep only those whose status is one of the given status (it is a OR). To negate a status, prefix it with the / character (double a / to escape it).
 
@@ -142,7 +139,6 @@ Filter to keep only transcripts authored by either Jean-Luc or Hervé, and not t
 
 ===== Generating a TRP file =====
 Using the '''--trp''' opton, you produce a TRP file that reflects the selected transcripts. This file can be used to download those transcripts and only those.
-
 ===== Operation =====
 By default, the command does a '''--list'''.
 But it can '''--remove''' (CAUTION!) the transcript selected by your filter(s), if they meet all the check(s) you specified.
@@ -225,7 +221,6 @@ Options:
   --set_status=SET_STATUS
                         Set the filtered transcripts' status.
 </pre>
-
 ==== Transkribus_downloader ====
 Utility to download a full collection from Transkribus and store it in a conventional DU folder structure. PageXml XMLs (one XML file per page), and optionally the images, are downloaded. A multi-page XML is created per document.
 
@@ -333,7 +328,6 @@ This utility expects to work on complete documents from the folders created by T
 Beware: do not use the --trp option at download because then, uploading the multi-page xml way will overlay any pages in the .mxml starting from page 1.
 
   Usage:''' Transkribus_transcriptUploader.py  [--toolname <name>] [--message <text>] <directory>   <coldId>   [<docId>]'''
-
 === LA (Layout Analysis) ===
 
 ==== analyze the Layout ====
@@ -387,194 +381,3 @@ Usage: do_tableTemplate.py <colId> <docid/pagerange>
   do_tableTemplate.py --templateID 6163718 27593 103626                                          
   job ID:['435759']
   - Done
-
-=== Recognition ===
-
-==== list the HTR HMM Models ====
-List the HTR HMM models: 
-
-    $ '''do_listHtrHmm.py'''
-                          modelName|modelId|isUsableInTranskribus|nrOfTokens|nrOfDictTokens|nrOfLines
-    -------------------------------|-------|---------------------|----------|--------------|---------
-                      Alcaraz_UPVLC|    276|                    0|         0|             0|        0
-                            Bentham|     86|                    1|         0|             0|        0
-                          Bentham_2|     87|                    1|         0|             0|        0
-                      Bentham_UPVLC|      4|                    1|         0|             0|        0
-                        Bozen_HS37a|      1|                    1|         0|             0|        0
-                 Forrest_Collection|      6|                    1|         0|             0|        0
-               Forrest_Collection_2|      7|                    1|         0|             0|        0
-               Forrest_Collection_3|     46|                    1|         0|             0|        0
-                   Frisch-Sklaverei|     25|                    1|         0|             0|        0
-                 Frisch-Sklaverei_2|    356|                    1|     74392|         10742|     8755
-                              Fuchs|     89|                    1|         0|             0|        0
-                             GeoIII|    297|                    1|     10435|          2372|     1220
-                           GeoIII_2|    357|                    1|     16617|          3152|     1857
-                             Girona|    376|                    0|         0|             0|        0
-                             Goethe|     90|                    1|         0|             0|        0
-                    Goethe_Schiller|     93|                    1|         0|             0|        0
-                          IO_Botany|    177|                    1|     27163|          5106|     4822
-                        IO_Botany_2|    336|                    1|     96507|         10026|    14801
-                         Just_Anton|    216|                    1|      4967|          1702|      595
-                  Kerr_Collection_1|     66|                    1|         0|             0|        0
-                    Kochbuch_Binder|    156|                    1|         0|             0|        0
-                Konzilsprotokolle_1|    113|                    1|         0|             0|        0
-    Konzilsprotokolle_1_extended_LM|    154|                    1|         0|             0|        0
-                Konzilsprotokolle_2|    176|                    1|     30121|          5256|     3982
-                Konzilsprotokolle_3|    316|                    1|     68370|          9609|     9808
-                       Marine_Lives|     45|                    1|         0|             0|        0
-                         NAF_504_v1|    296|                    1|      8436|          2778|     1498
-           Nuernberger_Briefbuecher|    256|                    1|     10912|          2172|     1163
-             Reichsgericht_Training|      2|                    1|         0|             0|        0
-           Reichsgericht_artificial|     91|                    1|         0|             0|        0
-         Reichsgericht_artificial_2|     92|                    1|         0|             0|        0
-                        Resolutions|    155|                    1|         0|             0|        0
-                           Schiller|     88|                    1|         0|             0|        0
-                 Schweinfurth_Georg|    236|                    1|      4776|          1766|      811
-                            Wieland|    134|                    1|         0|             0|        0
-                          WrDiarium|    116|                    1|         0|             0|        0
-                       WrDiarium_BW|    115|                    1|         0|             0|        0
-                    WrDiarium_Farbe|    114|                    1|         0|             0|        0
-                           Wydemann|    196|                    1|     16200|          4662|     1256
-                          Zwettl_30|      3|                    1|         0|             0|        0
-    
-    - Done
-
-==== apply an HTR HMM Model ====
-Apply an HTR HMM models onto the pages of a document:  do_htrHmm.py
-
-  usage : '''do_htrHmm.py <model-name> <colId> <docId> [<pages>]'''
-
-  do_htr.py Wydemann 3829 8620 1
-  - Done
-  35313
-
-==== list the HTR RNN Models and Dictionaries ====
-
-List the names of the RNN HTR models and the names of the dictionaries. '''do_listHtrRnn.py'''
-
-  $ '''do_listHtrRnn.py'''
-  
-  --- Models ---------------------------
-  20160408_htrts_midfinal_11.sprnn
-  meganet_hist_01_crx.sprnn
-  meganet_us1900_05_us_an_crx.sprnn
-  meganet_usaddr_12_pp_crx.sprnn
-  net_160201_trained_noise.sprnn
-  net_fraktur_0000_2000.sprnn
-  South_Carolina_1720.sprnn
-  GEO_1-3.sprnn
-  GEO_1-3_v2.sprnn
-  Reichsgericht_v4.sprnn
-  IO_Botany_v1.sprnn
-  Resolutions_v1.sprnn
-  Bozen.sprnn
-  escher_v3.sprnn
-  Frisch-Sklaverei.sprnn
-  IO_Botany_v2.sprnn
-  Konzilsprotokolle_v1.sprnn
-  hervetest.sprnn.sprnn
-  StAZH_v1.sprnn
-  Cyrillic_20th_Century.sprnn
-  Hyde_Reel_1_Session_2.sprnn
-  Gothic_Letter_1622.sprnn
-  NB_Norway_Koren.sprnn
-  Egypt_diary.sprnn
-  Sutor.sprnn
-  
-  --- Dictionaries ---------------------
-  alvermann_train.dict
-  deutsch.dict
-  deutscheNachnamen.dict
-  eng.dict
-  fracture.dict
-  frau.dict
-  htrts15_all_sorted.dict
-  mann.dict
-  Bozen_v1.dict
-  Resolutions_v1.dict
-  Reichsgericht_v1.dict
-  StAZH_v1.dict
-  Cyrillic_20th_Century.dict
-  Gothic_Letter_1622.dict
-  NB_Norway_Koren.dict
-  
-  - Done
-
- 
- $ '''New version using modelID: do_listHtrRnn.py --colid=COLID'''
-
- $ python ../../../Local/TranskribusPyClient/src/TranskribusCommands/do_listHtrRnn.py  --colid=6722
- 385     ABP KWS Test    #Wed Jun 07 17:57:19 CEST 2017
- Learning\ Rate=2e-3
- Nr.\ of\ Epochs=200
- Train\ Size\ per\ Epoch=1000
- Noise=both
- 133     English Writing M1      no params
-
-==== Train an HTR RNN Model ====
-
-Train an HTR (RNN) model for a given collection. 
-Training st and trest set are slected using the --trdoc and tsdoc options
-
-'''do_htrTrainRnn.py'''
- do_htrTrainRnn.py <MODELNAME> <COLID> --trdoc=DOCID/PAGERAGE (--trdoc=...) --tsdoc=DOCID/PAGERAGE (--tsdoc=...)  --epoch=N[,N] --batch=N[,N] --lr=F[,F]
-
- python  do_htrTrainRnn.py mymodelname 6722 --trdoc=22452/1-5,7-8 --trdoc=22447/2-5  --tsdoc=22447/1 --epoch=200,500  --batch=200,400 --lr=2e-3,5e-3
- - training launched with job ID: [jobid,jobid,...]
- 
-This command creates 8 jobs with the following parameters:
- 2e-3 200 200
- 2e-3 500 200
- 5e-3 200 200
- 5e-3 500 200
- 2e-3 200 400
- 2e-3 500 400
- 5e-3 200 400
- 5e-3 500 400
-
-
-==== apply an HTR RNN Model ====
-Apply an HTR RNN model and dictionary onto the pages of a document: do_htrRnn.py.
-Update: htrRnnDecode now works at transcript and regions id level. With this command line, the last transcript of the page is taken if docid option is used. With --trp, the transcript referred in the trp file is used.
-
-*It now uses tempDict dictionaries; I will add an option for using commun dictionaries*
-
-   *old* usage : '''do_htrRnn.py <model-no.> <dictionary-name> <colId> <docId> [<pages>]'''
-   *new* usage : '''do_htrRnn.py <model-no.> <dictionary-name> <colId>  [--docid=<docid/pages> --trp=<trpfile>]'''
-                 '''do_htrRnn.py 899 abp_family.dict 5400 --trp=5400_17442_1.trp '''
- 
-
-   $ do_htrRnn.py 899 abp_family.dict 5400 --docid=17442/1-2
-   35442
-   - Done
-   $ do_htrRnn.py 899 abp_family.dict 5400 --trp=5400_17442_1.trp
-   35443
-   -Done
-
-
-===== upload private 'temp' dictionaries =====
-Upload a dictionary in your tmpDict folder (see your ftp folder at ftp://transbribus.eu)
-If several  files are mentioned (several -d), they are concatenated. Demiliters are replaced by the ',' [comma] delimiter. Result can be seen in your tempDict folder. The new dictionary is named as <dictionary-name>
-
-   usage: '''do_uploadDictionary.py  <dictionary-name> -d <dictionary-file>'''
-
-===== Get status of current job =====
-In order to check the status of a Transkribus job, you can use '''do_getRnnTrainingJobStatus.py'''. Note that this only allows you to query your own jobs.
-
-   usage : '''do_getRnnTrainingJobStatus.py <jobid>'''
-
-   $ do_getRnnTrainingJobStatus.py 35442
-   "Done"
-
-== (Non-Urgent) Questions ==
-
-=== Locking ===
-The API includes lock-related methods (listPageLocks, lockPage(<bool>), isPageLocked).
-Should we lock a page we work on? Like when a DU tool does automatic annotation?
-
-=== Page Status ===
-If some DU tools does automatic annotation, which status should we set?
-For now on, we don't set it, and it becomes "in progress", which is ok BTW.
-
-=== Storing Data ===
-If we generate a ML model for a collection, can we store it somewhere in Transkribus and associate it with the collection?
