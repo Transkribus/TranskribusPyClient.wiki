@@ -381,3 +381,142 @@ Usage: do_tableTemplate.py <colId> <docid/pagerange>
   do_tableTemplate.py --templateID 6163718 27593 103626                                          
   job ID:['435759']
   - Done
+=== Recognition ===
+
+==== list the HTR HMM Models ====
+List the HTR HMM models: 
+
+    $ '''do_listHtrHmm.py'''
+
+
+    
+    - Done
+
+==== apply an HTR HMM Model ====
+Apply an HTR HMM models onto the pages of a document:  do_htrHmm.py
+
+  usage : '''do_htrHmm.py <model-name> <colId> <docId> [<pages>]'''
+
+  do_htr.py Wydemann 3829 8620 1
+  - Done
+  35313
+
+==== list the HTR RNN Models and Dictionaries ====
+
+List the names of the RNN HTR models and the names of the dictionaries. '''do_listHtrRnn.py'''
+
+  $ '''do_listHtrRnn.py'''
+  
+  --- Models ---------------------------
+  20160408_htrts_midfinal_11.sprnn
+  meganet_hist_01_crx.sprnn
+  meganet_us1900_05_us_an_crx.sprnn
+  meganet_usaddr_12_pp_crx.sprnn
+  net_160201_trained_noise.sprnn
+  net_fraktur_0000_2000.sprnn
+  South_Carolina_1720.sprnn
+  GEO_1-3.sprnn
+  GEO_1-3_v2.sprnn
+  Reichsgericht_v4.sprnn
+  IO_Botany_v1.sprnn
+  Resolutions_v1.sprnn
+  Bozen.sprnn
+  escher_v3.sprnn
+  Frisch-Sklaverei.sprnn
+  IO_Botany_v2.sprnn
+  Konzilsprotokolle_v1.sprnn
+  hervetest.sprnn.sprnn
+  StAZH_v1.sprnn
+  Cyrillic_20th_Century.sprnn
+  Hyde_Reel_1_Session_2.sprnn
+  Gothic_Letter_1622.sprnn
+  NB_Norway_Koren.sprnn
+  Egypt_diary.sprnn
+  Sutor.sprnn
+  
+  --- Dictionaries ---------------------
+  alvermann_train.dict
+  deutsch.dict
+  deutscheNachnamen.dict
+  eng.dict
+  fracture.dict
+  frau.dict
+  htrts15_all_sorted.dict
+  mann.dict
+  Bozen_v1.dict
+  Resolutions_v1.dict
+  Reichsgericht_v1.dict
+  StAZH_v1.dict
+  Cyrillic_20th_Century.dict
+  Gothic_Letter_1622.dict
+  NB_Norway_Koren.dict
+  
+  - Done
+
+ 
+ $ '''New version using modelID: do_listHtrRnn.py --colid=COLID'''
+
+ $ python ../../../Local/TranskribusPyClient/src/TranskribusCommands/do_listHtrRnn.py  --colid=6722
+ 385     ABP KWS Test    #Wed Jun 07 17:57:19 CEST 2017
+ Learning\ Rate=2e-3
+ Nr.\ of\ Epochs=200
+ Train\ Size\ per\ Epoch=1000
+ Noise=both
+ 133     English Writing M1      no params
+
+==== Train an HTR RNN Model ====
+
+Train an HTR (RNN) model for a given collection. 
+Training st and trest set are slected using the --trdoc and tsdoc options
+
+'''do_htrTrainRnn.py'''
+ do_htrTrainRnn.py <MODELNAME> <COLID> --trdoc=DOCID/PAGERAGE (--trdoc=...) --tsdoc=DOCID/PAGERAGE (--tsdoc=...)  --epoch=N[,N] --batch=N[,N] --lr=F[,F]
+
+ python  do_htrTrainRnn.py mymodelname 6722 --trdoc=22452/1-5,7-8 --trdoc=22447/2-5  --tsdoc=22447/1 --epoch=200,500  --batch=200,400 --lr=2e-3,5e-3
+ - training launched with job ID: [jobid,jobid,...]
+ 
+This command creates 8 jobs with the following parameters:
+ 2e-3 200 200
+ 2e-3 500 200
+ 5e-3 200 200
+ 5e-3 500 200
+ 2e-3 200 400
+ 2e-3 500 400
+ 5e-3 200 400
+ 5e-3 500 400
+
+
+==== apply an HTR RNN Model ====
+Apply an HTR RNN model and dictionary onto the pages of a document: do_htrRnn.py.
+Update: htrRnnDecode now works at transcript and regions id level. With this command line, the last transcript of the page is taken if docid option is used. With --trp, the transcript referred in the trp file is used.
+
+*It now uses tempDict dictionaries; I will add an option for using commun dictionaries*
+
+   *old* usage : '''do_htrRnn.py <model-no.> <dictionary-name> <colId> <docId> [<pages>]'''
+   *new* usage : '''do_htrRnn.py <model-no.> <dictionary-name> <colId>  [--docid=<docid/pages> --trp=<trpfile>]'''
+                 '''do_htrRnn.py 899 abp_family.dict 5400 --trp=5400_17442_1.trp '''
+ 
+
+   $ do_htrRnn.py 899 abp_family.dict 5400 --docid=17442/1-2
+   35442
+   - Done
+   $ do_htrRnn.py 899 abp_family.dict 5400 --trp=5400_17442_1.trp
+   35443
+   -Done
+
+
+===== upload private 'temp' dictionaries =====
+Upload a dictionary in your tmpDict folder (see your ftp folder at ftp://transbribus.eu)
+If several  files are mentioned (several -d), they are concatenated. Demiliters are replaced by the ',' [comma] delimiter. Result can be seen in your tempDict folder. The new dictionary is named as <dictionary-name>
+
+   usage: '''do_uploadDictionary.py  <dictionary-name> -d <dictionary-file>'''
+
+===== Get status of current job =====
+In order to check the status of a Transkribus job, you can use '''do_getRnnTrainingJobStatus.py'''. Note that this only allows you to query your own jobs.
+
+   usage : '''do_getRnnTrainingJobStatus.py <jobid>'''
+
+   $ do_getRnnTrainingJobStatus.py 35442
+   "Done"
+
+
