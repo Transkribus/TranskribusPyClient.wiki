@@ -1,19 +1,20 @@
-== Reference Documents: ==
+= Reference Documents: =
 https://transkribus.eu/wiki/index.php/REST_Interface
 
 https://transkribus.eu/TrpServer/Swadl/wadl.html
 
-== Code ==
-See in git DLA/src/read/TranskribusPyClient . The module [https://github.com/Transkribus/TranskribusPyClient/blob/master/src/TranskribusPyClient/client.py client.py] offers a subset of the server API.
+= Code =
+See in git TranskribusPyClient . The module [https://github.com/Transkribus/TranskribusPyClient/blob/master/src/TranskribusPyClient/client.py client.py] offers a subset of the server API.
 
 In sub-package test, there are some example of use.
 
-[https://github.com/Transkribus/TranskribusPyClient/tree/master/src/TranskribusCommands DLA/src/read/TranskribusCommands] contains command line  routines.
+[https://github.com/Transkribus/TranskribusPyClient/tree/master/src/TranskribusCommands TranskribusCommands] contains command line  routines.
 
-=== Note on the proxy settings ===
+== Note on the proxy settings ==
 The Proxy can be indicated as usual in environment variables. (HTTPS_PROXY)
 Or it can be passed as parameters to the code. (See the __init__ constructor)
-=== on Transkribus Login ===
+
+== on Transkribus Login ==
 Pass your login/password as code parameters.
 Or consider having a ''Transkribus_credential.py'' file, where your login password are stored, like below:
 
@@ -22,7 +23,8 @@ Or consider having a ''Transkribus_credential.py'' file, where your login passwo
  password = "my-password-is-here"
 
 Contact person: JL Meunier
-= Command Line Utilities ==
+
+= Command Line Utilities =
 
 === Persistent login ===
 
